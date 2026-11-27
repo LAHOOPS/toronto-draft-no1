@@ -1,0 +1,607 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LA NEWS | WNBA UPDATE</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Jost:ital,wght@1,800&display=swap">
+
+<style>
+:root{--bg:#fff;--fg:#0a0a0a;--mute:#6b6b6b;--line:#0a0a0a;--soft:#f0f0f0}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+
+/* HIDE SCROLLBAR — KEEP SCROLLING FUNCTIONAL */
+html, body {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+body {
+  -webkit-overflow-scrolling: touch;
+  overflow-x: hidden;
+}
+
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-serif;font-size:17px;line-height:1.7}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+
+/* TOP BAR */
+.top{background:#0a0a0a;color:#fff;position:sticky;top:0;z-index:10}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px;max-width:1100px}
+.logo{display:flex;gap:6px;align-items:baseline;font-family:'Jost','Futura',system-ui,sans-serif;font-style:italic;font-weight:800;font-size:24px;line-height:1}
+.logo i{color:#9b9b97}.logo em{color:#fff;letter-spacing:.06em}
+.bar{width:2px;height:22px;background:rgba(255,255,255,.7)}
+.top b{font-family:'Jost','Futura',system-ui,sans-serif;font-style:italic;font-weight:800;letter-spacing:.16em;font-size:13px;text-transform:uppercase;white-space:nowrap}
+
+/* TICKER */
+.tape{background:#fff;color:#0a0a0a;border-bottom:3px solid #0a0a0a;overflow:hidden;white-space:nowrap;font-family:'Archivo Black',sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.tape div{display:inline-block;padding:9px 0;animation:tape 28s linear infinite}
+.tape span{margin:0 22px}
+@keyframes tape{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tape div{animation:none}}
+
+/* HERO */
+.hero{padding-top:34px}
+.tag{display:inline-block;background:#0a0a0a;color:#fff;font:700 12px 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;transform:rotate(-2deg)}
+h1{font-family:'Archivo Black','Impact',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(34px,8.2vw,74px);line-height:.98;letter-spacing:-.01em;margin:18px 0 16px;text-wrap:balance}
+h1 mark{background:#0a0a0a;color:#fff;padding:0 .14em}
+.by{font:500 13px 'Space Grotesk',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.by b{color:var(--fg)}
+.by .dot{width:5px;height:5px;background:var(--fg);border-radius:50%}
+
+/* PICTURES */
+.ph{position:relative;background:#e4e4e4;border:3px solid #0a0a0a;box-shadow:8px 8px 0 #0a0a0a;margin:30px 0 34px;overflow:hidden}
+.ph img{width:100%;height:auto}
+.ph.big{max-width:600px}
+.duo{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:28px;align-items:center;margin:30px 0}
+.duo .ph{margin:0}
+.duo blockquote,.duo p{margin:0}
+.duo.flip{grid-template-columns:minmax(0,1fr) minmax(0,270px)}
+@media (max-width:640px){.duo,.duo.flip{grid-template-columns:1fr;gap:22px}.duo .ph{max-width:300px}}
+.ph.fail{min-height:220px;display:grid;place-items:center}
+.ph.fail::after{content:attr(data-alt);font:400 22px 'Archivo Black',sans-serif;text-transform:uppercase;text-align:center;padding:20px}
+.ph figcaption{position:absolute;left:0;bottom:0;background:#0a0a0a;color:#fff;font:500 11px 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px}
+
+/* ARTICLE */
+article p{margin:0 0 1.15em}
+article>p:first-of-type::first-letter{font-family:'Archivo Black',sans-serif;float:left;font-size:4.4em;line-height:.82;padding:6px 10px 0 0}
+article a{font-weight:700;text-decoration:none;background:linear-gradient(#0a0a0a,#0a0a0a) 0 100%/100% 3px no-repeat;transition:background-size .2s,color .2s}
+article a:hover,article a:focus-visible{background-size:100% 100%;color:#fff;outline:none}
+article a::after{content:" ↗";font-size:.75em}
+h2.sec{font-family:'Archivo Black',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(22px,4.6vw,34px);line-height:1.05;margin:46px 0 14px;display:flex;gap:12px;align-items:center}
+h2.sec::before{content:"";width:34px;height:12px;background:#0a0a0a;flex:none;transform:skew(-20deg)}
+blockquote{margin:26px 0;padding:18px 20px;border:3px solid #0a0a0a;border-left-width:14px;background:var(--soft);font:500 clamp(18px,3.4vw,23px)/1.35 'Space Grotesk',sans-serif}
+blockquote cite{display:block;margin-top:10px;font:700 12px 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;font-style:normal}
+blockquote cite a{background:none}
+
+/* DRAFT ORDER */
+.order{list-style:none;margin:22px 0 10px;padding:0;border:3px solid #0a0a0a}
+.order li{display:flex;align-items:center;gap:14px;padding:10px 14px;border-bottom:2px solid #0a0a0a;font:700 16px 'Space Grotesk',sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.order li:last-child{border-bottom:0}
+.order .n{font:400 22px 'Archivo Black',sans-serif;width:34px}
+.order .via{font-weight:500;text-transform:none;letter-spacing:0;color:var(--mute);font-size:13px}
+.order li.one{background:#0a0a0a;color:#fff}.order li.one .n{color:#fff}
+.order li.la{background:var(--soft)}
+.order-h{font:700 13px 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-top:28px}
+
+/* MORE FROM LA NEWS */
+.more{background:#0a0a0a;color:#fff;margin-top:70px;padding:44px 0 60px}
+.more .wrap{max-width:1100px}
+.more h2{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:clamp(28px,6vw,52px);line-height:1;text-transform:uppercase;margin:0 0 26px}
+.more h2 span{color:#9b9b97;font-style:italic}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{display:flex;flex-direction:column;color:#fff;text-decoration:none;border:2px solid #fff;background:#0a0a0a;transition:transform .15s,box-shadow .15s}
+.card:hover,.card:focus-visible{transform:translate(-5px,-5px);box-shadow:8px 8px 0 #fff;outline:none}
+.card .im{aspect-ratio:4/3;background:#2a2a2a;overflow:hidden;border-bottom:2px solid #fff;display:grid;place-items:center}
+.card .im img{width:100%;height:100%;object-fit:cover}
+.card .im.fail::after{content:"LA NEWS";font:400 20px 'Archivo Black',sans-serif;color:#555;letter-spacing:.1em}
+.card .tx{padding:14px 14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{margin:0;font:400 19px/1.15 'Archivo Black',sans-serif;text-transform:uppercase;text-wrap:balance}
+.card time{margin-top:auto;font:500 11px 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#b8b8b8;display:flex;justify-content:space-between;align-items:center}
+.card time::after{content:"↗";font-size:16px;color:#fff}
+.card.off{opacity:.55;pointer-events:none}
+.card.off time::after{content:""}
+
+/* FOOTER */
+.ft{background:#1d1d1f;color:#fff;border-top:4px solid #fff;padding:0 0 26px;overflow:hidden}
+.ft .wrap{max-width:1100px}
+.ft-tape{background:#fff;color:#0a0a0a;transform:rotate(-1.6deg);margin:38px -24px 0;overflow:hidden;white-space:nowrap;border:3px solid #0a0a0a;font:400 clamp(24px,5vw,44px) 'Archivo Black',sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.ft-tape .la{font-size:2.5em;line-height:.7;letter-spacing:-.02em}
+.ft-tape div{display:inline-block;padding:16px 0;animation:tape 26s linear infinite}
+.ft-tape span{margin:0 24px;vertical-align:middle}
+.ft-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:44px;align-items:start}
+.ft h4{margin:0 0 6px;font:400 clamp(22px,3.6vw,32px)/1.05 'Archivo Black',sans-serif;text-transform:uppercase}
+.ft .sub{margin:0 0 20px;font:500 14px 'Space Grotesk',sans-serif;color:#a8a8a8;letter-spacing:.04em}
+.ft-links{list-style:none;margin:0;padding:0;border-top:3px solid #fff}
+.ft-links a{display:flex;align-items:center;gap:18px;padding:14px 8px;border-bottom:3px solid #fff;text-decoration:none;color:#fff;font:400 clamp(26px,6vw,50px)/1 'Archivo Black',sans-serif;text-transform:uppercase;transition:background .2s,color .2s,padding .2s}
+.ft-links small{font:700 13px 'Space Grotesk',sans-serif;letter-spacing:.14em;color:#a8a8a8;width:28px;flex:none}
+.ft-links a::after{content:"↗";margin-left:auto;font-size:.7em;transition:transform .2s}
+.ft-links a:hover,.ft-links a:focus-visible{background:#fff;color:#0a0a0a;padding-left:22px;outline:none}
+.ft-links a:hover small{color:#555}
+.ft-links a:hover::after{transform:rotate(45deg)}
+
+.stk{display:flex;align-items:center;gap:14px;text-decoration:none;color:#0a0a0a;background:#fff;border:3px solid #fff;padding:12px 18px 12px 12px;margin-bottom:18px;box-shadow:6px 6px 0 #6b6b6b;transform:rotate(-2deg);transition:transform .18s,box-shadow .18s}
+.stk.b{transform:rotate(2deg);margin-left:22px}
+.stk:hover,.stk:focus-visible{transform:rotate(0) translate(-3px,-3px);box-shadow:10px 10px 0 #6b6b6b;outline:none}
+.stk i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#0a0a0a;color:#fff;flex:none}
+.stk svg{width:28px;height:28px}
+.stk b{display:block;font:400 22px/1 'Archivo Black',sans-serif;text-transform:uppercase}
+.stk small{display:block;margin-top:4px;font:500 13px 'Space Grotesk',sans-serif;color:#555}
+.stk::after{content:"↗";margin-left:auto;font:400 22px 'Archivo Black',sans-serif}
+
+/* COPYRIGHT — UPDATED DISCLAIMER */
+.copy{
+  margin-top:46px;
+  padding-top:18px;
+  border-top:2px dashed #555;
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px 20px;
+  align-items:center;
+  justify-content:space-between;
+  font:500 12px 'Space Grotesk',sans-serif;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:#a8a8a8;
+}
+.copy .legal{
+  flex:1;
+  min-width:220px;
+  line-height:1.7;
+}
+.copy button{
+  font:400 12px 'Archivo Black',sans-serif;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  background:none;
+  color:#fff;
+  border:2px solid #fff;
+  padding:8px 14px;
+  cursor:pointer;
+}
+.copy button:hover,.copy button:focus-visible{
+  background:#fff;
+  color:#0a0a0a;
+  outline:none;
+}
+
+/* ABOUT US */
+.ab{padding:58px 0 46px}
+.ab-tag{display:inline-block;background:#fff;color:#0a0a0a;font:400 13px 'Archivo Black',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;transform:rotate(-2deg);margin-bottom:12px}
+.ab h3{margin:0 0 26px;font:400 clamp(26px,5vw,44px)/1 'Archivo Black',sans-serif;text-transform:uppercase}
+.ab h3 em{font-style:normal;color:transparent;-webkit-text-stroke:2px #fff}
+.ab-eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:center}
+.ab-card{border:3px solid #fff;padding:20px 20px 22px;display:flex;flex-direction:column;gap:12px;box-shadow:6px 6px 0 #6b6b6b;height:100%}
+.ab-lang{align-self:flex-start;background:#fff;color:#0a0a0a;font:700 12px 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px}
+.ab-w{font:400 clamp(60px,12vw,120px)/.85 'Archivo Black',sans-serif;text-transform:uppercase;letter-spacing:-.02em}
+.ab-card.la .ab-w{color:#dadad9}
+.ab-card.hp .ab-w{font-size:clamp(40px,8vw,78px)}
+.ab-def{margin:0;font:500 clamp(16px,2.3vw,20px)/1.4 'Space Grotesk',sans-serif;color:#e9e9e9}
+.ab-op{font:400 clamp(34px,7vw,64px)/1 'Archivo Black',sans-serif}
+.ab-main{margin-top:26px;background:#fff;color:#0a0a0a;border:3px solid #fff;padding:24px 24px 26px;box-shadow:8px 8px 0 #6b6b6b;transform:rotate(-1deg);display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;align-items:center}
+.ab-main .ab-w{font-size:clamp(44px,9vw,88px)}
+.ab-main .ab-w span{color:#8a8a88}
+.ab-main .ab-def{color:#0a0a0a;font-size:clamp(16px,2.4vw,21px);font-weight:700}
+.ab-main .ab-lang{background:#0a0a0a;color:#fff;grid-column:1/-1}
+
+@media (max-width:760px){
+  .ab-eq{grid-template-columns:1fr}
+  .ab-op{justify-self:center}
+  .ab-main{grid-template-columns:1fr}
+  .ft-grid{grid-template-columns:1fr}
+  .stk.b{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){.ft-tape div{animation:none}}
+@media (max-width:520px){
+  .logo{font-size:18px}
+  .top b{font-size:10.5px;letter-spacing:.1em}
+  .ph{box-shadow:5px 5px 0 #0a0a0a}
+  body{font-size:16px}
+}
+
+/* LA HOOPS HEADER */
+.lah-header{height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;background:#000;overflow:hidden;position:sticky;top:0;z-index:100;font-family:Oswald,"Arial Narrow",sans-serif}
+.lah-logo{flex:none;display:flex;align-items:center;color:#fff;text-decoration:none;font-size:22px}
+.lah-logo svg{height:36px;width:auto;display:block}
+.lah-nav{display:flex;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.lah-nav::-webkit-scrollbar{display:none}
+.lah-nav a{white-space:nowrap;color:#fff;text-decoration:none;font-size:14px;letter-spacing:1px;padding:6px 11px;border:1px solid transparent;transition:background .2s,color .2s}
+.lah-nav a:hover,.lah-nav a:focus-visible{border-color:#fff;outline:none}
+.lah-nav a.active{background:#fff;color:#000}
+@media (max-width:600px){.lah-header{gap:8px;padding:0 8px}.lah-logo svg{height:26px}.lah-nav a{font-size:12px;padding:5px 8px}}
+</style>
+</head>
+
+<body>
+
+<!-- LA HOOPS HEADER -->
+<header class="lah-header">
+  <a class="lah-logo" href="#" data-page="home" aria-label="LA HOOPS">
+    <svg viewBox="0 0 622 174" role="img" aria-label="LA HOOPS">
+      <linearGradient id="lah-g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#bbb"/><stop offset="1" stop-color="#eee"/>
+      </linearGradient>
+      <path fill="url(#lah-g)" fill-rule="evenodd" d="M1,3 6,86 2,106 2,121 4,142 8,150 21,154 40,154 70,151 86,152 87,153 89,164 94,168 110,173 127,173 130,171 132,166 133,150 137,131 140,127 144,126 148,130 147,162 150,170 158,172 174,174 184,172 191,167 193,155 181,95 176,46 173,38 166,31 159,27 146,25 130,26 117,30 112,36 107,50 103,78 97,102 78,100 61,103 55,108 53,120 50,122 47,118 47,108 50,101 51,48 56,26 56,5 52,0 36,2 30,0 17,0ZM144,73 146,102 141,104 138,101Z"/>
+      <path fill="#fff" fill-rule="evenodd" d="M217,70 201,168 220,168 228,124 262,124 262,130 256,168 275,168 290,70 271,70 264,108 230,108 230,106 236,70ZM365,70 352,67 330,69 311,80 299,93 291,111 289,122 289,135 294,151 299,158 307,165 324,170 336,170 348,168 365,158 379,142 387,122 388,110 387,96 379,80ZM352,87 363,95 368,107 368,117 363,132 358,140 346,149 333,152 320,149 313,142 310,134 309,121 313,107 319,97 332,88 342,86ZM464,70 452,67 430,69 412,79 399,92 391,110 388,129 390,142 393,150 404,163 412,168 424,170 436,170 448,168 467,156 480,140 487,120 487,98 480,82 472,74ZM454,88 462,95 467,105 467,120 462,134 454,143 444,150 432,152 420,149 413,142 409,132 409,119 413,106 422,94 432,88 441,86ZM548,74 534,70 501,70 486,168 505,167 512,131 526,131 536,129 544,124 551,117 556,106 558,92 555,81ZM519,85 534,88 537,91 538,98 535,108 530,113 514,115 514,111ZM609,69 601,67 584,69 571,79 565,89 563,98 565,111 572,119 591,128 595,132 596,138 593,146 585,153 574,152 568,146 564,140 553,149 551,152 553,156 565,168 576,170 593,168 606,158 613,148 616,132 614,120 606,112 586,102 583,96 586,88 592,84 602,84 610,91 622,77Z"/>
+    </svg>
+  </a>
+  <nav class="lah-nav" aria-label="LA Hoops navigation">
+    <a href="#" data-page="home" class="active">HOME</a>
+    <a href="#" data-page="news">NEWS</a>
+    <a href="#" data-page="wnba">WNBA</a>
+    <a href="#" data-page="unrivaled">UNRIVALED</a>
+    <a href="#" data-page="projectb">PROJECT B</a>
+    <a href="#" data-page="euro">EURO</a>
+    <a href="https://contact-us.lahoops.workers.dev/" target="_top" rel="noopener noreferrer" target="_top" rel="noopener noreferrer" target="_top" rel="noopener noreferrer">CONTACT US</a>
+  </nav>
+</header>
+
+<header class="top">
+  <div class="wrap">
+    <span class="logo" aria-label="LA NEWS"><i>LA</i><em>NEWS</em></span>
+    <i class="bar"></i>
+    <b>WNBA UPDATE</b>
+  </div>
+</header>
+
+<div class="tape" aria-hidden="true">
+  <div>
+    <span>LA NEWS</span><span>★</span>
+    <span>WNBA 2027 Draft Lottery</span><span>★</span>
+    <span>Toronto No.1</span><span>★</span>
+    <span>JuJu stay college or welcoming Toronto?</span><span>★</span>
+    <span>LA NEWS</span><span>★</span>
+    <span>WNBA 2027 Draft Lottery</span><span>★</span>
+    <span>Toronto No.1</span><span>★</span>
+    <span>JuJu stay college or welcoming Toronto?</span><span>★</span>
+    <span>LA NEWS</span><span>★</span>
+    <span>WNBA 2027 Draft Lottery</span><span>★</span>
+    <span>Toronto No.1</span><span>★</span>
+    <span>JuJu stay college or welcoming Toronto?</span><span>★</span>
+    <span>LA NEWS</span><span>★</span>
+    <span>WNBA 2027 Draft Lottery</span><span>★</span>
+    <span>Toronto No.1</span><span>★</span>
+    <span>JuJu stay college or welcoming Toronto?</span><span>★</span>
+  </div>
+</div>
+
+<main class="wrap hero">
+
+  <span class="tag">Breaking · Draft Lottery</span>
+
+  <h1>Toronto shocks the league, claims the <mark>No.1 pick</mark> in 2027 WNBA</h1>
+
+  <div class="by">
+    <span> November 18, 2026</span>
+    <span class="dot"></span>
+    <span>By <b>Hirai</b></span>
+  </div>
+
+  <figure class="ph big" data-alt="Toronto Tempo · No.1 pick">
+    <img src="https://justwomenssports.com/wp-content/uploads/2026/05/GettyImages-2275527189-1024x855.jpg" alt="Toronto Tempo win the 2027 WNBA Draft lottery" referrerpolicy="no-referrer">
+    <figcaption>Toronto Tempo · 2027 Draft Lottery</figcaption>
+  </figure>
+
+  <article>
+
+    <p>On Sunday, November 15, 2026, the WNBA script just got flipped. The Toronto Tempo are officially on the clock for the 2027 WNBA Draft, walking away from the lottery with the No. 1 overall pick after just one season in the league.</p>
+
+    <p>Coming off a rough 11 and 33 debut year, Toronto entered the night tied with the newly revived Houston Comets for the best odds at 32.9 percent. When the ping-pong balls finally dropped, Canada's first WNBA franchise beat out Houston and Washington to claim the top spot for the first time in team history.</p>
+
+    <div class="order-h">Full 2027 WNBA Draft First Round Order</div>
+
+    <ol class="order">
+      <li class="one"><span class="n">1</span>Toronto Tempo</li>
+      <li><span class="n">2</span>Houston Comets</li>
+      <li><span class="n">3</span>Washington Mystics <span class="via">(via Chicago)</span></li>
+      <li><span class="n">4</span>Seattle Storm</li>
+      <li><span class="n">5</span>Portland Fire</li>
+      <li class="la"><span class="n">6</span>Los Angeles Sparks</li>
+      <li class="la"><span class="n">7</span>Los Angeles Sparks <span class="via">(via Phoenix)</span></li>
+      <li><span class="n">8</span>New York Liberty</li>
+      <li><span class="n">9</span>Dallas Wings</li>
+      <li><span class="n">10</span>Indiana Fever</li>
+    </ol>
+
+    <h2 class="sec">Reactions From the Tempo Camp</h2>
+
+    <div class="duo">
+      <figure class="ph" data-alt="Sandy Brondello">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_mVBjYicipyULGYxklgvbVAk5N-oh8FEgmBwR4Hfyhw&s=10" alt="Sandy Brondello" referrerpolicy="no-referrer">
+        <figcaption>Sandy Brondello</figcaption>
+      </figure>
+
+      <blockquote>
+        “You know, there's a lot of screaming in my house. My dogs were very stunned. They weren't sure what was going on and why we were screaming.”
+        <cite>— <a href="https://clutchpoints.com/wnba/toronto-tempo/tempo-news-sandy-brondello-reacts-toronto-winning-no-1-pick-2027-wnba-draft-lottery" target="_blank" rel="noopener noreferrer">Brondello said</a> while breaking down the moment</cite>
+      </blockquote>
+    </div>
+
+    <p>Meanwhile, Tempo forward Aneesah Morrow represented the squad at the lottery and brought that main character energy right to the podium.</p>
+
+    <blockquote>
+      “I felt like something amazing was going to happen. We have great and amazing players, and we have a country on our back. It feels different when you play like that.”
+      <cite>— <a href="https://justwomenssports.com/reads/toronto-tempo-wins-2027-wnba-draft-lottery-no-1-pick/" target="_blank" rel="noopener noreferrer">Morrow said</a> after securing the pick</cite>
+    </blockquote>
+
+    <h2 class="sec">The JuJu Watkins and Kiki Rice Dream Duo</h2>
+
+    <p>Now for the real question that has every hoops fan stressing out. Who is Toronto taking on April 12? All eyes are locked on USC superstar JuJu Watkins. She is the undeniable prize of the 2027 class, averaging 24.5 points and 6.8 rebounds for the Trojans right now.</p>
+
+    <div class="duo">
+      <figure class="ph" data-alt="JuJu Watkins and Kiki Rice">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRg4mzfP9BiWJTtrY9SFWePdb3B1d-w73vmetr1498SSg&s=10" alt="JuJu Watkins and Kiki Rice" referrerpolicy="no-referrer">
+        <figcaption>JuJu Watkins &amp; Kiki Rice</figcaption>
+      </figure>
+
+      <p>Imagine Watkins linking up in Toronto with former UCLA guard Kiki Rice. After stepping into the lineup to cover for injuries during Toronto's battered debut season, Rice balled out to the tune of 13.4 points, 3.7 rebounds, and 3.5 assists across 28 games. She proved she belonged right away, earning a well deserved spot on the <a href="https://www.wnba.com/watch/video/2026-wnba-all-rookie-team" target="_blank" rel="noopener noreferrer">2026 WNBA All Rookie Team</a>. Two LA college legends running the backcourt up north would honestly be cinema.</p>
+    </div>
+
+    <h2 class="sec">The Waiting Game Until April</h2>
+
+    <p>Still, nothing is locked in yet because the NCAA fifth year eligibility rule makes things messy. Watkins has until early April to decide if she wants to go pro or run it back in college. Tempo general manager Monica Wright Rogers knows the front office has a long wait ahead of them.</p>
+
+    <blockquote>
+      “It's going to be very complicated, and it may come down to the wire. Each player has about 48 hours after their last NCAA game to declare, and so some of this stuff may come down to the wire, but we will stay pretty proactively locked in.”
+      <cite>— <a href="https://www.cbc.ca/sports/basketball/wnba-draft-lottery-recap-9.7422985" target="_blank" rel="noopener noreferrer">Wright Rogers said</a> regarding the draft timeline</cite>
+    </blockquote>
+
+  </article>
+</main>
+
+<section class="more" aria-labelledby="mh">
+  <div class="wrap">
+    <h2 id="mh">More from <span>LA</span> NEWS</h2>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<footer class="ft">
+
+  <div class="ft-tape" aria-hidden="true">
+    <div>
+      <span class="la">LA</span><span>Hoops</span><span>★</span><span>Where her game becomes art</span><span>★</span>
+      <span class="la">LA</span><span>Hoops</span><span>★</span><span>Where her game becomes art</span><span>★</span>
+      <span class="la">LA</span><span>Hoops</span><span>★</span><span>Where her game becomes art</span><span>★</span>
+      <span class="la">LA</span><span>Hoops</span><span>★</span><span>Where her game becomes art</span><span>★</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <section class="ab" aria-labelledby="abh">
+      <span class="ab-tag">About us</span>
+      <h3 id="abh">The name, <em>explained.</em></h3>
+
+      <div class="ab-eq">
+        <div class="ab-card la">
+          <span class="ab-lang">French</span>
+          <div class="ab-w">LA</div>
+          <p class="ab-def">The feminine form of “the”.</p>
+        </div>
+
+        <div class="ab-op" aria-hidden="true">+</div>
+
+        <div class="ab-card hp">
+          <span class="ab-lang">English</span>
+          <div class="ab-w">HOOPS</div>
+          <p class="ab-def">Basketball. The game, the culture, the passion.</p>
+        </div>
+      </div>
+
+      <div class="ab-main">
+        <span class="ab-lang">= What we are</span>
+        <div class="ab-w"><span>LA</span> HOOPS</div>
+        <p class="ab-def">An independent women's basketball media and journalism platform, blending sports journalism, visual storytelling and interactive digital experiences.</p>
+      </div>
+    </section>
+
+    <div class="ft-grid">
+
+      <div>
+        <h4>Go places</h4>
+        <p class="sub">Pick a lane.</p>
+
+        <ul class="ft-links">
+          <li><a href="https://justwomenssports.com/"><small>01</small>Home</a></li>
+          <li><a href="https://justwomenssports.com/"><small>02</small>News</a></li>
+          <li><a href="https://justwomenssports.com/"><small>03</small>WNBA</a></li>
+          <li><a href="https://justwomenssports.com/"><small>04</small>Unrivaled</a></li>
+          <li><a href="https://justwomenssports.com/"><small>05</small>Project B</a></li>
+          <li><a href="https://contact-us.lahoops.workers.dev/" target="_top" rel="noopener noreferrer" target="_top" rel="noopener noreferrer">CONTACT US</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Stay connected with us</h4>
+        <p class="sub">Game takes, new drops, no cap.</p>
+
+        <a class="stk" href="https://www.instagram.com/lahoops.co?fqnt=MXFiZDE4bmZtNmJqNw==" target="_blank" rel="noopener noreferrer" aria-label="LA Hoops on Instagram">
+          <i>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <rect x="3" y="3" width="18" height="18" rx="5"/>
+              <circle cx="12" cy="12" r="4.2"/>
+              <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+          </i>
+          <span><b>Instagram</b><small>@lahoops.co</small></span>
+        </a>
+
+        <a class="stk b" href="https://www.threads.com/@lahoops.co" target="_blank" rel="noopener noreferrer" aria-label="LA Hoops on Threads">
+          <i>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.2 10.6C16.8 7.6 15 6 12 6c-3.1 0-5 2.2-5 6s1.9 6 5 6c2.4 0 4-1.2 4-3 0-2-1.8-2.8-3.7-2.8-1.6 0-2.6.7-2.6 1.7.9 0 1.8 1.5 1.8 1.5 1.9 0 3-1.3 3.1-4.3z"/>
+            </svg>
+          </i>
+          <span><b>Threads</b><small>@lahoops.co</small></span>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- UPDATED COPYRIGHT -->
+    <div class="copy">
+      <span class="legal">
+        © 2026 LA Hoops. All rights reserved. LA Hoops is an independent basketball platform and is not affiliated with or endorsed by any league, team, player, or media organization.
+      </span>
+
+      <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        Back to top ↑
+      </button>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+/* ===== EDIT: THE MORE FROM LA NEWS CARDS =====
+   img: picture address
+   title: short title
+   date: small text
+   url: link (leave '' for a coming-soon card)
+*/
+
+var MORE=[
+  {
+    img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_mVBjYicipyULGYxklgvbVAk5N-oh8FEgmBwR4Hfyhw&s=10',
+    title:'Brondello: my dogs were stunned',
+    date:'Add date',
+    url:'https://clutchpoints.com/wnba/toronto-tempo/tempo-news-sandy-brondello-reacts-toronto-winning-no-1-pick-2027-wnba-draft-lottery'
+  },
+  {
+    img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRg4mzfP9BiWJTtrY9SFWePdb3B1d-w73vmetr1498SSg&s=10',
+    title:'Kiki Rice makes All Rookie Team',
+    date:'Add date',
+    url:'https://www.wnba.com/watch/video/2026-wnba-all-rookie-team'
+  },
+  {
+    img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMrpJtYOUCHTI1iXArXBKUtweMLjWKByYJRJlJllU8EA&s=10',
+    title:'Morrow: a country on our back',
+    date:'Add date',
+    url:'https://justwomenssports.com/reads/toronto-tempo-wins-2027-wnba-draft-lottery-no-1-pick/'
+  },
+  {
+    img:'',
+    title:'Draft lottery recap: Wright Rogers on April wait',
+    date:'Add date',
+    url:'https://www.cbc.ca/sports/basketball/wnba-draft-lottery-recap-9.7422985'
+  },
+  {
+    img:'',
+    title:'Headline goes here',
+    date:'Add date',
+    url:''
+  },
+  {
+    img:'',
+    title:'Headline goes here',
+    date:'Add date',
+    url:''
+  }
+];
+
+var g=document.getElementById('grid');
+
+MORE.forEach(function(m){
+  var a=document.createElement(m.url?'a':'div');
+  a.className='card'+(m.url?'':' off');
+
+  if(m.url){
+    a.href=m.url;
+    a.target='_blank';
+    a.rel='noopener noreferrer';
+  }
+
+  var im=document.createElement('div');
+  im.className='im';
+
+  if(m.img){
+    var i=new Image();
+    i.alt='';
+    i.referrerPolicy='no-referrer';
+    i.onerror=function(){
+      i.remove();
+      im.classList.add('fail');
+    };
+    i.src=m.img;
+    im.appendChild(i);
+  }else{
+    im.classList.add('fail');
+  }
+
+  var tx=document.createElement('div');
+  tx.className='tx';
+
+  var h=document.createElement('h3');
+  h.textContent=m.title;
+
+  var t=document.createElement('time');
+  t.textContent=m.date;
+
+  tx.appendChild(h);
+  tx.appendChild(t);
+  a.appendChild(im);
+  a.appendChild(tx);
+  g.appendChild(a);
+});
+
+/* CONTACT US — NAVIGATE THE WHOLE PAGE */
+document.querySelectorAll('a[href="https://contact-us.lahoops.workers.dev/"]').forEach(function(link){
+  link.addEventListener("click", function(e){
+    e.preventDefault();
+    var url = "https://contact-us.lahoops.workers.dev/";
+    try {
+      window.top.location.href = url;
+    } catch (err) {
+      window.location.href = url;
+    }
+  });
+});
+
+/* IMAGE FALLBACK */
+document.querySelectorAll('.ph img').forEach(function(i){
+  function f(){
+    i.parentNode.classList.add('fail');
+    i.remove();
+  }
+
+  i.addEventListener('error',f);
+
+  if(i.complete&&i.naturalWidth===0)f();
+});
+
+/* CONTACT US — WHOLE PAGE NAVIGATION */
+document.querySelectorAll('a[href="https://contact-us.lahoops.workers.dev/"]').forEach(function(link){
+  link.addEventListener("click", function(e){
+    e.preventDefault();
+    var url = "https://contact-us.lahoops.workers.dev/";
+    try {
+      window.top.location.href = url;
+    } catch (err) {
+      window.location.href = url;
+    }
+  });
+});
+
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
